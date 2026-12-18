@@ -2,8 +2,14 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
     'config:recommended',
+    // Updates wait on the Dependency Dashboard; a scheduled Claude task reviews them and opens the PRs.
+    // Security fixes (vulnerabilityAlerts) skip approval by default and still get PRs right away.
+    ':dependencyDashboardApproval',
   ],
   timezone: 'Asia/Tokyo',
   minimumReleaseAge: '7 days',
   rebaseWhen: 'conflicted',
+  dependencyDashboard: {
+    osvVulnerabilitySummary: 'all',
+  },
 }
