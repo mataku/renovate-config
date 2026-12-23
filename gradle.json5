@@ -1,0 +1,18 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  packageRules: [
+    {
+      // Maven Central answers the shared Mend runners with 429, which drops dependencies from the Dependency Dashboard.
+      // Renovate looks their versions up on Google's mirror of Maven Central instead; builds still resolve from Maven Central.
+      // The mirror dates a release by when it copied it, so minimumReleaseAge can only get longer, never shorter.
+      // registryUrls replaces every registry of a matched dependency, so match only those that resolve from Maven Central:
+      // plugins and the groups Google also hosts (androidx, com.android, com.google) keep the registries the build declares.
+      matchManagers: ['gradle'],
+      matchDatasources: ['maven'],
+      matchDepTypes: ['!plugin'],
+      matchRegistryUrls: ['https://repo.maven.apache.org/maven2{,/}'],
+      matchPackageNames: ['!/^(androidx|com\\.android|com\\.google)[.:]/'],
+      registryUrls: ['https://maven-central.storage-download.googleapis.com/maven2/'],
+    },
+  ],
+}
