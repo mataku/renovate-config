@@ -14,5 +14,16 @@
       matchPackageNames: ['!/^(androidx|com\\.android|com\\.google)[.:]/'],
       registryUrls: ['https://maven-central.storage-download.googleapis.com/maven2/'],
     },
+    {
+      // The Plugin Portal redirects these markers to Maven Central, which answers the shared Mend runners with 429.
+      // Look them up on Google's mirror instead. Other plugins are served by the portal itself and stay there.
+      matchManagers: ['gradle'],
+      matchDatasources: ['maven'],
+      matchPackageNames: [
+        'app.cash.licensee:app.cash.licensee.gradle.plugin',
+        'org.jetbrains.kotlinx.binary-compatibility-validator:org.jetbrains.kotlinx.binary-compatibility-validator.gradle.plugin',
+      ],
+      registryUrls: ['https://maven-central.storage-download.googleapis.com/maven2/'],
+    },
   ],
 }
